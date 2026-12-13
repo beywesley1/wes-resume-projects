@@ -44,7 +44,6 @@ export default function Hero({ CONFIG }) {
       {/* Hero Section */}
       <section className="hero">
         <div className="container">
-          <div className="hero-badge">Available for opportunities</div>
           <h1>
             Hi, I'm <span>{CONFIG.name}</span>
           </h1>
@@ -65,16 +64,18 @@ export default function Hero({ CONFIG }) {
               </svg>
               View GitHub
             </a>
-            <a href={CONFIG.resumeUrl} download="Wesley_Bey_Resume.pdf" className="btn btn-secondary">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-                <polyline points="10 9 9 9 8 9"/>
-              </svg>
-              Download Resume
-            </a>
+            {CONFIG.showResumeDownload && (
+              <a href={CONFIG.resumeUrl} download="Wesley_Bey_Resume.pdf" className="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                Download Resume
+              </a>
+            )}
           </div>
 
           {/* Stats Bar - moved into hero */}
@@ -88,7 +89,7 @@ export default function Hero({ CONFIG }) {
               <div className="stat-label">AWS Accounts Managed</div>
             </div>
             <div className="stat-card">
-              <div className="stat-value">10</div>
+              <div className="stat-value">5</div>
               <div className="stat-label">Certifications</div>
             </div>
             <div className="stat-card">

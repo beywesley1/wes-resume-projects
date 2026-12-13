@@ -26,6 +26,17 @@ function CareerTimelineSection({ career, expandedCareerItems, setExpandedCareerI
                           prev.includes(i) ? prev.filter((item) => item !== i) : [...prev, i]
                         );
                       }}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isExpanded}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setExpandedCareerItems((prev) =>
+                            prev.includes(i) ? prev.filter((item) => item !== i) : [...prev, i]
+                          );
+                        }
+                      }}
                       style={{ cursor: 'pointer' }}
                     >
                       <div className="career-header">
@@ -48,7 +59,7 @@ function CareerTimelineSection({ career, expandedCareerItems, setExpandedCareerI
                             <h3 className="career-title">{job.title}</h3>
                             <div className="career-company">{job.company}</div>
                             <div className="career-meta">
-                              <span>📍 {job.location}</span>
+                              {job.location && <span>📍 {job.location}</span>}
                               <span>📅 {job.period}</span>
                             </div>
                           </div>

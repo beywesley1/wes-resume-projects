@@ -25,7 +25,7 @@ function GitHubReposSection({ CONFIG, repos, loading, stats, linesOfCode, langua
             ) : repos.length > 0 ? (
               repos.map((repo) => (
                 <a
-                  key={repo.id}
+                  key={repo.id ?? repo.name}
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
