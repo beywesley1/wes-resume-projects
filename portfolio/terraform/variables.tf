@@ -39,39 +39,11 @@ variable "cloudflare_zone_id" {
 }
 
 # -----------------------------------------------------------------------------
-# Entra ID SSO Configuration
+# GitHub Configuration
 # -----------------------------------------------------------------------------
 
-variable "enable_entra_sso" {
-  description = "Enable Microsoft Entra ID SSO integration"
-  type        = bool
-  default     = true
-}
-
-variable "entra_sso_role_name" {
-  description = "Name for the IAM role used by Entra ID SSO"
+variable "github_repository" {
+  description = "The part of the GitHub OIDC subject between \"repo:\" and \":ref:\". Normally \"owner/name\", or \"owner@owner-id/name@repo-id\" for repositories that use immutable subject claims. Run `gh api repos/OWNER/NAME/actions/oidc/customization/sub` to see which one the repository uses"
   type        = string
-  default     = "EntraID-SSO-Admin"
-}
-
-variable "entra_sso_session_duration" {
-  description = "Maximum session duration in seconds (1-12 hours)"
-  type        = number
-  default     = 3600
-}
-
-# -----------------------------------------------------------------------------
-# Azure Static Web App Configuration (azure.beyops.com)
-# -----------------------------------------------------------------------------
-
-variable "enable_azure_site" {
-  description = "Enable Azure Static Web App mirror site"
-  type        = bool
-  default     = true
-}
-
-variable "azure_location" {
-  description = "Azure region for the Static Web App"
-  type        = string
-  default     = "eastus2"
+  default     = "beywesley1/wes-resume-projects"
 }

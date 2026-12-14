@@ -10,6 +10,9 @@ dist/
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+# Saved plan files can hold sensitive values
+tfplan
+*.tfplan
 .terraform.lock.hcl
 crash.log
 override.tf
@@ -35,3 +38,9 @@ npm-debug.log*
 .env
 .env.local
 .env.*.local
+
+# Throwaway import blocks with live identifiers
+imports.tf
+
+# Entra federation metadata: carries the tenant ID, kept local only
+entra-metadata.xml

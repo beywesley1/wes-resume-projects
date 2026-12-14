@@ -10,7 +10,7 @@ resource "azurerm_resource_group" "website" {
   count    = var.enable_azure_site ? 1 : 0
   name     = "rg-${replace(var.domain_name, ".", "-")}"
   location = var.azure_location
-  
+
   tags = {
     Project     = "portfolio"
     ManagedBy   = "terraform"
@@ -53,10 +53,10 @@ resource "time_sleep" "wait_for_dns" {
 # -----------------------------------------------------------------------------
 
 resource "azurerm_static_web_app_custom_domain" "azure_site" {
-  count               = var.enable_azure_site ? 1 : 0
-  static_web_app_id   = azurerm_static_web_app.azure_site[0].id
-  domain_name         = "azure.${var.domain_name}"
-  validation_type     = "cname-delegation"
+  count             = var.enable_azure_site ? 1 : 0
+  static_web_app_id = azurerm_static_web_app.azure_site[0].id
+  domain_name       = "azure.${var.domain_name}"
+  validation_type   = "cname-delegation"
 
   # Ensure DNS record exists and has propagated before attempting validation
   depends_on = [time_sleep.wait_for_dns]
