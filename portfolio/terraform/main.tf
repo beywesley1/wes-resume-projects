@@ -66,3 +66,17 @@ module "cdn" {
     },
   ]
 }
+
+# -----------------------------------------------------------------------------
+# Deploy Role - GitHub Actions assumes it through OIDC, no stored AWS keys
+# -----------------------------------------------------------------------------
+
+module "deploy_role" {
+  source = "../../terraform-modules/aws/github-actions-deploy-role"
+
+  role_name         = "beyops-deploy"
+  description       = "GitHub Actions deploy role for ${var.domain_name}"
+  github_repository = var.github_repository
+  bucket_arn        = module.website_bucket.arn
+  distribution_arn  = module.cdn.arn
+}

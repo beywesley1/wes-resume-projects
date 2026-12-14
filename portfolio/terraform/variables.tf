@@ -37,3 +37,13 @@ variable "cloudflare_zone_id" {
   type        = string
   # Set this in Terraform Cloud as a variable
 }
+
+# -----------------------------------------------------------------------------
+# GitHub Configuration
+# -----------------------------------------------------------------------------
+
+variable "github_repository" {
+  description = "The part of the GitHub OIDC subject between \"repo:\" and \":ref:\". Normally \"owner/name\", or \"owner@owner-id/name@repo-id\" for repositories that use immutable subject claims. Run `gh api repos/OWNER/NAME/actions/oidc/customization/sub` to see which one the repository uses"
+  type        = string
+  default     = "beywesley1/wes-resume-projects"
+}

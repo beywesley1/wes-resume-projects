@@ -46,3 +46,12 @@ output "deploy_command" {
 
   EOT
 }
+
+# -----------------------------------------------------------------------------
+# GitHub Actions Outputs
+# -----------------------------------------------------------------------------
+
+output "deploy_role_arn" {
+  description = "ARN of the deploy role. Store it in the repository secret AWS_DEPLOY_ROLE_ARN"
+  value       = module.deploy_role.role_arn
+}
