@@ -1,0 +1,19 @@
+# ============================================================================
+# TERRAFORM VARIABLES
+# Copy this file to terraform.tfvars and update values
+# ============================================================================
+
+# AWS region for resources
+aws_region = "us-east-1"
+
+# Your domain name (DNS is hosted on Cloudflare)
+domain_name = "yourdomain.com"
+
+# Cloudflare Zone ID for the domain
+cloudflare_zone_id = "your-cloudflare-zone-id"
+
+# Microsoft Entra ID SSO for the AWS console
+enable_entra_sso = true
+
+# Azure Static Web App mirror site (azure.yourdomain.com)
+enable_azure_site = true

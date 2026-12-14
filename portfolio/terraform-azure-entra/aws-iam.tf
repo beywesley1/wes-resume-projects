@@ -6,6 +6,8 @@
 # SAML Identity Provider
 # -----------------------------------------------------------------------------
 # Establishes trust between AWS and Microsoft Entra ID
+# entra-metadata.xml is git-ignored because it carries the tenant ID.
+# See README.md for where to download it.
 
 resource "aws_iam_saml_provider" "entra_id" {
   count = var.enable_entra_sso ? 1 : 0
