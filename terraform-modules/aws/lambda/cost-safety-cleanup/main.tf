@@ -1,9 +1,3 @@
-data "aws_caller_identity" "current" {}
-
-data "aws_partition" "current" {}
-
-data "aws_region" "current" {}
-
 locals {
   # Name prefix for all resources created by this module.
   lambda_name = "${var.name}-cost-safety-cleanup"
@@ -126,14 +120,14 @@ resource "aws_lambda_function" "this" {
       ALLOWED_ACCOUNT_IDS = join(",", var.allowed_account_ids)
 
       # Opt-out: anything tagged keep_tag_key=keep_tag_value will be skipped.
-      KEEP_TAG_KEY        = var.keep_tag_key
-      KEEP_TAG_VALUE      = var.keep_tag_value
+      KEEP_TAG_KEY   = var.keep_tag_key
+      KEEP_TAG_VALUE = var.keep_tag_value
 
       # Safety switch: log actions only.
-      DRY_RUN             = tostring(var.dry_run)
+      DRY_RUN = tostring(var.dry_run)
 
       # Optional: limit scanning to these regions (CSV). Empty means "all enabled regions".
-      TARGET_REGIONS      = join(",", var.target_regions)
+      TARGET_REGIONS = join(",", var.target_regions)
     }
   }
 }
