@@ -127,11 +127,14 @@ const CONFIG = {
       company: "Globant",
       period: "2026 – Present",
       icon: "🚀",
-      technologies: ["AWS", "Terraform", "Kubernetes", "Python"],
+      technologies: ["AWS", "OpenShift", "Kubernetes", "Helm", "Terraform", "Consul", "Kafka", "Jenkins", "Ansible"],
       highlights: [
-        "Build new AWS infrastructure for enterprise clients, defined as code with Terraform",
-        "Deploy and support containerized workloads on Kubernetes",
-        "Maintain CI/CD pipelines and automation scripts in Python",
+        "Key contributor to a transformational hybrid deployment of a global payments platform that moves $1.9 trillion a day",
+        "Helped extend the platform from on-premises Red Hat OpenShift data centers into AWS on EKS and EC2",
+        "Supported containerized payment services deployed with Helm across multiple OpenShift clusters and environments",
+        "Worked on the HashiCorp Consul service-mesh rollout and wrote the sidecar-injection troubleshooting runbook",
+        "Delivered through an enterprise release pipeline: Bitbucket, Jenkins, Ansible Tower, JFrog Artifactory and Amazon ECR",
+        "Supported the AWS build-out of Confluent Kafka on EC2 with golden images and Ansible",
       ],
     },
     {
