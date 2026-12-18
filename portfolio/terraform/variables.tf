@@ -38,6 +38,12 @@ variable "cloudflare_zone_id" {
   # Set this in Terraform Cloud as a variable
 }
 
+variable "email_forward_to" {
+  description = "Inbox that mail to the addresses in email.tf is forwarded to. Must already be a verified destination address in the Cloudflare account"
+  type        = string
+  # Set in terraform.tfvars (ignored by git) so the inbox stays out of the repo
+}
+
 # -----------------------------------------------------------------------------
 # GitHub Configuration
 # -----------------------------------------------------------------------------
