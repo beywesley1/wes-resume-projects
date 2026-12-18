@@ -14,3 +14,6 @@ create_www_redirect = true
 
 # Cloudflare Zone ID for the domain
 cloudflare_zone_id = "your-cloudflare-zone-id"
+
+# Inbox that wes@yourdomain.com forwards to (a verified Cloudflare destination address)
+email_forward_to = "you@example.com"
